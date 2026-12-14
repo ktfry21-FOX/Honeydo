@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -20,22 +20,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Import source on first run
-        env:
-          SOURCE_ZIP: https://tmpfiles.org/dl/1797275121.86d1b79f36f0a88a/wyAZC1htU4od/honeydo-source.zip
-        run: |
-          if [ ! -f package.json ]; then
-            curl -fsSL "$SOURCE_ZIP" -o /tmp/honeydo-source.zip
-            unzip -q /tmp/honeydo-source.zip -d .
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "Import HONEY DO source [skip ci]"
-            git push origin HEAD:main
-          fi
 
       - name: Set up Node
         uses: actions/setup-node@v4
